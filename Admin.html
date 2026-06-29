@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px;}
+
+.card{
+background:#1e293b;padding:10px;margin:10px 0;
+border-radius:10px;
+}
+
+button{
+background:red;color:white;border:none;
+padding:5px 10px;border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📊 Booking Admin Panel</h2>
+
+<div id="list"></div>
+
+<script>
+function load(){
+let data=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+let html="";
+
+data.forEach((b,i)=>{
+html+=`
+<div class="card">
+<b>Name:</b> ${b.name}<br>
+<b>Mobile:</b> ${b.mobile}<br>
+<b>Service:</b> ${b.service}<br>
+<b>Address:</b> ${b.address}<br>
+<b>Time:</b> ${b.time}<br><br>
+<button onclick="del(${i})">Delete</button>
+</div>
+`;
+});
+
+document.getElementById("list").innerHTML=html;
+}
+
+function del(i){
+let data=JSON.parse(localStorage.getItem("bookings")||"[]");
+data.splice(i,1);
+localStorage.setItem("bookings",JSON.stringify(data));
+load();
+}
+
+load();
+</script>
+
+</body>
+</html>

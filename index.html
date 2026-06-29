@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert Home Service</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#eef2f7;}
+
+header{
+background:linear-gradient(135deg,#0f172a,#1e3a8a);
+color:white;text-align:center;padding:20px;
+}
+
+.container{max-width:500px;margin:auto;padding:10px;}
+
+.card{
+background:white;padding:15px;margin-top:10px;
+border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;padding:10px;margin:6px 0;
+border-radius:8px;border:1px solid #ccc;
+}
+
+.btn{
+display:block;text-align:center;padding:10px;
+margin-top:8px;border-radius:8px;
+color:white;text-decoration:none;cursor:pointer;
+}
+
+.book{background:#2563eb;}
+.whatsapp{background:#22c55e;}
+.call{background:#16a34a;}
+
+footer{text-align:center;font-size:12px;color:gray;padding:10px;}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Expert Home Service</h2>
+<p>Electrician • Plumber • AC Repair</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Book Service</h3>
+
+<input id="name" placeholder="Name">
+<input id="mobile" placeholder="Mobile">
+
+<select id="service">
+<option>Electrician</option>
+<option>Plumber</option>
+<option>AC Technician</option>
+<option>Refrigerator Repair</option>
+</select>
+
+<input id="address" placeholder="Address">
+
+<button class="btn book" onclick="book()">Generate Booking</button>
+
+<a id="wa" class="btn whatsapp">Send WhatsApp</a>
+<a href="tel:9954966915" class="btn call">Call Now</a>
+
+</div>
+
+</div>
+
+<footer>© Expert Home Service</footer>
+
+<script>
+let number="9954966915";
+
+function book(){
+
+let data={
+name:document.getElementById("name").value,
+mobile:document.getElementById("mobile").value,
+service:document.getElementById("service").value,
+address:document.getElementById("address").value,
+time:new Date().toLocaleString()
+};
+
+if(!data.name||!data.mobile||!data.address){
+alert("Fill all details");
+return;
+}
+
+// SAVE to local storage
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
+bookings.push(data);
+localStorage.setItem("bookings",JSON.stringify(bookings));
+
+// WhatsApp message
+let msg=`New Booking:%0AName:${data.name}%0AMobile:${data.mobile}%0AService:${data.service}%0AAddress:${data.address}`;
+
+document.getElementById("wa").href=`https://wa.me/${number}?text=${msg}`;
+
+alert("Booking Saved + Ready to Send!");
+}
+</script>
+
+</body>
+</html>
