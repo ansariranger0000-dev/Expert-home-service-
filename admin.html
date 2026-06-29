@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+/* HEADER */
+header{
+background:#1e3a8a;
+padding:15px;
+text-align:center;
+}
+
+/* CONTAINER */
+.container{
+padding:10px;
+max-width:800px;
+margin:auto;
+}
+
+/* CARD */
+.card{
+background:#1e293b;
+padding:15px;
+margin:10px 0;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,0.4);
+}
+
+/* BUTTON */
+button{
+padding:6px 10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:8px;
+}
+
+.delete{
+background:red;
+color:white;
+}
+
+.clear{
+background:#f59e0b;
+color:black;
+}
+
+.count{
+background:#22c55e;
+display:inline-block;
+padding:5px 10px;
+border-radius:8px;
+margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>📊 Admin Dashboard</h2>
+<p>Expert Home Service Bookings</p>
+</header>
+
+<div class="container">
+
+<div class="count" id="count">Total Bookings: 0</div>
+<button class="clear" onclick="clearAll()">Clear All</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+function load(){
+
+let data=JSON.parse(localStorage.getItem("bookings")||"[]");
+
+document.getElementById("count").innerText="Total Bookings: "+data.length;
+
+let html="";
+
+data.forEach((b,i)=>{
+html+=`
+<div class="card">
+<b>Name:</b> ${b.name}<br>
+<b>Mobile:</b> ${b.mobile}<br>
+<b>Service:</b> ${b.service}<br>
+<b>Address:</b> ${b.address}<br>
+<b>Time:</b> ${b.time || "N/A"}<br>
+
+<button class="delete" onclick="del(${i})">Delete</button>
+</div>
+`;
+});
+
+document.getElementById("list").innerHTML=html;
+}
+
+function del(i){
+let data=JSON.parse(localStorage.getItem("bookings")||"[]");
+data.splice(i,1);
+localStorage.setItem("bookings",JSON.stringify(data));
+load();
+}
+
+function clearAll(){
+if(confirm("Delete all bookings?")){
+localStorage.removeItem("bookings");
+load();
+}
+}
+
+load();
+
+</script>
+
+</body>
+</html>
